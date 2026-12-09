@@ -134,24 +134,26 @@ with wishlist_tab:
         placeholder="Example: Cozy blanket, blue, available at Target",
         max_chars=300,
     )
-    if st.button(
-        "Add item to wishlist",
-        disabled=wishlist_name is None or not item_description.strip(),
-    ):
-
-        def add_wishlist_item(latest: dict[str, object]) -> None:
-            latest_wishlists = latest["wishlists"]
-            assert isinstance(latest_wishlists, dict)
-            latest_wishlists.setdefault(wishlist_name, []).append(
-                item_description.strip()
-            )
-
-        try:
-            update_state(add_wishlist_item)
-        except StateStorageError as error:
-            st.error(str(error))
+    if st.button("Add item to wishlist"):
+        if wishlist_name is None:
+            st.error("Choose your name before adding a wishlist item.")
+        elif not item_description.strip():
+            st.error("Enter a wishlist item before submitting.")
         else:
-            st.success("Wishlist item added.")
+
+            def add_wishlist_item(latest: dict[str, object]) -> None:
+                latest_wishlists = latest["wishlists"]
+                assert isinstance(latest_wishlists, dict)
+                latest_wishlists.setdefault(wishlist_name, []).append(
+                    item_description.strip()
+                )
+
+            try:
+                update_state(add_wishlist_item)
+            except StateStorageError as error:
+                st.error(str(error))
+            else:
+                st.success("Wishlist item added.")
 
     st.divider()
     st.subheader("Family wishlists")
