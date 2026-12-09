@@ -171,15 +171,16 @@ with wishlist_tab:
 with st.expander("Organizer controls"):
     organizer_password = os.environ.get("ORGANIZER_PASSWORD")
     if organizer_password:
-        entered_password = st.text_input("Organizer password", type="password")
-        if st.button("Start a new draw"):
-            if hmac.compare_digest(entered_password, organizer_password):
-                try:
-                    reset_draw()
-                except StateStorageError as error:
-                    st.error(str(error))
-            else:
-                st.error("Incorrect organizer password.")
+        if st.checkbox("Reset the Secret Santa draw", key="show_reset_controls"):
+            entered_password = st.text_input("Organizer password", type="password")
+            if st.button("Start a new draw"):
+                if hmac.compare_digest(entered_password, organizer_password):
+                    try:
+                        reset_draw()
+                    except StateStorageError as error:
+                        st.error(str(error))
+                else:
+                    st.error("Incorrect organizer password.")
     else:
         st.caption(
             "Set an `ORGANIZER_PASSWORD` Streamlit secret to enable the reset button."
