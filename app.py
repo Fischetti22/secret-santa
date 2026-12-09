@@ -149,10 +149,11 @@ with wishlist_tab:
                 )
 
             try:
-                update_state(add_wishlist_item)
+                updated_state = update_state(add_wishlist_item)
             except StateStorageError as error:
                 st.error(str(error))
             else:
+                wishlists = updated_state["wishlists"]
                 st.success("Wishlist item added.")
 
     st.divider()
